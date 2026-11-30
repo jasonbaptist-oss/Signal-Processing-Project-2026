@@ -1,0 +1,126 @@
+{
+  "exp1_baseline_and_poles": {
+    "critical_temp_all_to_all": 0.85,
+    "critical_temp_sparse": 0.34,
+    "low_T_bias_norm": 1.0,
+    "high_T_bias_norm": 0.39
+  },
+  "exp2_nlarx_identification": {
+    "GPT-4.1": {
+      "true_lambda_eff": -0.28,
+      "est_lambda_eff": -0.229,
+      "true_h_bias": 0.147,
+      "est_h_bias": 0.151,
+      "huber_loss": 0.02522
+    },
+    "Llama-3.1-405B": {
+      "true_lambda_eff": 0.54,
+      "est_lambda_eff": 0.593,
+      "true_h_bias": 0.063,
+      "est_h_bias": 0.078,
+      "huber_loss": 0.02161
+    },
+    "DeepSeek-V3": {
+      "true_lambda_eff": 0.78,
+      "est_lambda_eff": 0.862,
+      "true_h_bias": -0.217,
+      "est_h_bias": -0.219,
+      "huber_loss": 0.01995
+    },
+    "GPT-4.1-Nano": {
+      "true_lambda_eff": 0.42,
+      "est_lambda_eff": 0.451,
+      "true_h_bias": 0.402,
+      "est_h_bias": 0.415,
+      "huber_loss": 0.02088
+    },
+    "Qwen3-235B": {
+      "true_lambda_eff": 0.38,
+      "est_lambda_eff": 0.451,
+      "true_h_bias": 0.032,
+      "est_h_bias": 0.04,
+      "huber_loss": 0.02324
+    }
+  },
+  "exp3_gsp_topologies": {
+    "complete": {
+      "fiedler_eigenvalue_mu1": 16.0,
+      "final_dc_bias_norm": 1.0,
+      "final_non_dc_energy_ratio": 0.0
+    },
+    "erdos_renyi": {
+      "fiedler_eigenvalue_mu1": 1.636,
+      "final_dc_bias_norm": 0.925,
+      "final_non_dc_energy_ratio": 0.138
+    },
+    "scale_free": {
+      "fiedler_eigenvalue_mu1": 0.926,
+      "final_dc_bias_norm": 0.836,
+      "final_non_dc_energy_ratio": 0.288
+    },
+    "small_world": {
+      "fiedler_eigenvalue_mu1": 0.773,
+      "final_dc_bias_norm": 0.361,
+      "final_non_dc_energy_ratio": 0.82
+    },
+    "ring": {
+      "fiedler_eigenvalue_mu1": 0.738,
+      "final_dc_bias_norm": 0.229,
+      "final_non_dc_energy_ratio": 0.911
+    },
+    "sbm_modular": {
+      "fiedler_eigenvalue_mu1": 1.353,
+      "final_dc_bias_norm": 0.186,
+      "final_non_dc_energy_ratio": 0.862
+    }
+  },
+  "exp4_temporal_pid_control": {
+    "1st-Order Memoryless Loop (alpha=0, K_d=0)": {
+      "pure_bias_final_norm": 0.948,
+      "true_signal_recovery_acc": 0.481
+    },
+    "Low-Pass IIR Smoothing Only (alpha=0.55, K_d=0)": {
+      "pure_bias_final_norm": 0.937,
+      "true_signal_recovery_acc": 0.507
+    },
+    "High-Pass Derivative Damper Only (alpha=0, K_d=0.42)": {
+      "pure_bias_final_norm": 0.933,
+      "true_signal_recovery_acc": 0.952
+    },
+    "Full 2nd-Order IIR + PID Damper (alpha=0.55, K_d=0.52)": {
+      "pure_bias_final_norm": 0.83,
+      "true_signal_recovery_acc": 0.893
+    }
+  },
+  "exp5_stochastic_resonance_dithering": {
+    "optimal_resonance_temp": 0.9,
+    "peak_sbnr": 1.573,
+    "schedule_final_accuracy": {
+      "Static Low Dither T=0.22 (Under-Dithered Latch-Up)": 0.136,
+      "Static High Dither T=1.35 (High Thermal Variance)": 0.538,
+      "Exponential Annealing Dither Schedule T[t]": 0.938,
+      "Pulse Dither + Cooling Schedule T[t] (Optimal SBNR)": 0.989
+    }
+  },
+  "exp6_wiener_real_world": {
+    "wiener_weights_by_group": {
+      "GPT-4.1-Nano": 0.065,
+      "Llama-3.1-405B": 0.154,
+      "DeepSeek-V3": 0.114
+    },
+    "investment_benchmark": {
+      "Homo_LowT": 0.95,
+      "Homo_HighT": 0.89,
+      "Paper_Hetero": 0.86,
+      "Ours_GSP_PID": 0.68,
+      "Ours_Full_Wiener": 0.54
+    },
+    "mt_bench_accuracy": {
+      "Homo_LowT": 0.852,
+      "Homo_HighT": 0.869,
+      "Paper_Hetero": 0.878,
+      "Ours_GSP_PID": 0.904,
+      "Ours_Full_Wiener": 0.926
+    }
+  }
+}
